@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schichtwechsel-System - ScanBase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0f2f5;--surface:#fff;--surface-2:#fafbfc;--border:#e3e8ef;--border-light:#f0f2f5;--text:#111827;--text-sec:#6b7280;--text-muted:#9ca3af;--primary:#2563eb;--primary-light:#eff6ff;--primary-dark:#1d4ed8;--green:#059669;--green-light:#ecfdf5;--green-dark:#065f46;--amber:#d97706;--amber-light:#fffbeb;--amber-dark:#92400e;--red:#dc2626;--red-light:#fef2f2;--red-dark:#991b1b;--purple:#7c3aed;--purple-light:#f5f3ff;--purple-dark:#5b21b6;--r:12px;--r-lg:16px}
+body{font-family:'Plus Jakarta Sans',-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;padding:40px 48px 80px;max-width:1100px;margin:0 auto}
+.section{margin:0 0 48px}
+.section-num{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--primary);margin:0 0 8px}
+.section-title{font-size:22px;font-weight:800;letter-spacing:-.3px;margin:0 0 6px}
+.section-desc{font-size:15px;color:var(--text-sec);line-height:1.6;margin:0 0 24px;max-width:700px}
+.hero{background:linear-gradient(135deg,#0f172a,#1e293b);border-radius:20px;padding:40px 44px;color:#fff;margin:0 0 48px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;top:-80px;right:-80px;width:240px;height:240px;background:rgba(37,99,235,.15);border-radius:50%}
+.hero-badge{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.35);margin:0 0 12px}
+.hero h1{font-size:30px;font-weight:800;letter-spacing:-.5px;margin:0 0 10px;position:relative}
+.hero p{font-size:16px;color:rgba(255,255,255,.55);line-height:1.6;max-width:600px}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 24px}
+.dual-card{padding:24px;border-radius:var(--r-lg);border:1px solid var(--border)}
+.dual-card-title{font-size:14px;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.dual-card-title svg{width:18px;height:18px;flex-shrink:0}
+.dual-card ul{list-style:none;padding:0}
+.dual-card li{font-size:14px;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.04);display:flex;align-items:flex-start;gap:10px;line-height:1.5}
+.dual-card li:last-child{border:none}
+.li-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:7px}
+.idea{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px;margin:0 0 24px}
+.idea-title{font-size:16px;font-weight:800;margin:0 0 6px}
+.idea-sub{font-size:13px;color:var(--text-sec);margin:0 0 20px}
+.idea-flow{display:flex;align-items:center;gap:0;margin:0 0 20px}
+.idea-box{flex:1;text-align:center;padding:16px;border-radius:var(--r)}
+.idea-box-title{font-size:28px;font-weight:800;margin:0 0 2px}
+.idea-box-label{font-size:12px;font-weight:600}
+.idea-arrow{width:36px;flex-shrink:0;text-align:center;color:var(--text-muted);font-size:20px}
+.idea-result{text-align:center;padding:18px;background:var(--green-light);border-radius:var(--r);border:1px solid #a7f3d0}
+.idea-result-text{font-size:15px;font-weight:700;color:var(--green-dark)}
+.flow-steps{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0;position:relative;margin:0 0 24px}
+.flow-steps::before{content:'';position:absolute;top:28px;left:60px;right:60px;height:2px;background:var(--border)}
+.flow-step{text-align:center;position:relative;z-index:1}
+.flow-step-circle{width:56px;height:56px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;margin:0 0 12px}
+.flow-step-title{font-size:14px;font-weight:700;margin:0 0 4px}
+.flow-step-desc{font-size:13px;color:var(--text-sec);line-height:1.4;padding:0 8px}
+.area{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin:0 0 20px}
+.area-header{display:flex;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid var(--border)}
+.area-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0}
+.area-name{font-size:18px;font-weight:800}
+.area-sub{font-size:13px;color:var(--text-sec)}
+.area-stats{margin-left:auto;display:flex;gap:14px}
+.area-mini{text-align:center}.area-mini-val{font-size:20px;font-weight:800}.area-mini-label{font-size:10px;color:var(--text-muted);font-weight:600}
+.groups{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+.group{padding:20px;border-right:1px solid var(--border-light)}.group:last-child{border:none}
+.group-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}
+.group-name{font-size:15px;font-weight:700}
+.group-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;background:var(--border-light);color:var(--text-sec)}
+.scanner{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;margin:0 0 6px}.scanner:last-child{margin:0}
+.scanner.active{background:var(--green-light)}.scanner.idle{background:var(--border-light)}.scanner.warn{background:var(--amber-light);border:1px solid #fde68a}
+.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.dot-green{background:#059669}.dot-gray{background:#9ca3af}.dot-amber{background:#d97706}
+.scanner-id{font-size:13px;font-weight:700;flex:1}
+.scanner-time{font-size:11px;color:var(--text-muted)}
+.shift-tag{font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px}
+.tag-frueh{background:var(--green-light);color:var(--green-dark)}.tag-spaet{background:var(--primary-light);color:var(--primary-dark)}.tag-nacht{background:var(--amber-light);color:var(--amber-dark)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;padding:16px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin:0 0 20px}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-sec)}
+.timeline{background:linear-gradient(135deg,#0f172a,#1e293b);border-radius:var(--r-lg);padding:28px;color:#fff;margin:0 0 24px}
+.timeline-title{font-size:16px;font-weight:800;margin:0 0 4px}
+.timeline-sub{font-size:13px;color:rgba(255,255,255,.4);margin:0 0 20px}
+.timeline-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}.timeline-row:last-child{border:none}
+.timeline-time{font-size:13px;color:rgba(255,255,255,.4);width:55px;flex-shrink:0;font-weight:600;font-variant-numeric:tabular-nums}
+.timeline-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.timeline-text{font-size:14px;color:rgba(255,255,255,.7);flex:1}.timeline-text strong{color:#fff;font-weight:600}
+.timeline-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px}
+.timeline-divider{padding:8px 0;font-size:12px;color:rgba(255,255,255,.2);font-weight:600;border-bottom:1px solid rgba(255,255,255,.06)}
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.benefit{padding:22px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);position:relative;overflow:hidden}
+.benefit::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.benefit:nth-child(1)::before{background:var(--green)}.benefit:nth-child(2)::before{background:var(--primary)}.benefit:nth-child(3)::before{background:var(--purple)}.benefit:nth-child(4)::before{background:var(--amber)}
+.benefit-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin:0 0 14px}
+.benefit-icon svg{width:20px;height:20px;fill:none;stroke-width:2}
+.benefit-title{font-size:15px;font-weight:700;margin:0 0 6px}
+.benefit-desc{font-size:14px;color:var(--text-sec);line-height:1.6}
+@media(max-width:768px){body{padding:24px 20px}.dual,.benefits,.groups{grid-template-columns:1fr}.flow-steps{grid-template-columns:1fr 1fr;gap:16px}.flow-steps::before{display:none}.hero{padding:28px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="hero-badge">ScanBase Erweiterung</div>
+    <h1>Schichtwechsel-System</h1>
+    <p>Ein System zur automatischen Überwachung der Scanner-Übergabe zwischen Schichten. Kein Papierkram, keine Personaldaten – nur ein Scan pro Schichtwechsel.</p>
+</div>
+
+<div class="section">
+    <div class="section-num">Ausgangslage</div>
+    <div class="section-title">Was ist das Problem?</div>
+    <div class="section-desc">Scanner werden zwischen Schichten weitergegeben. Aktuell gibt es keine Kontrolle ob die Übergabe stattgefunden hat.</div>
+    <div class="dual">
+        <div class="dual-card" style="background:var(--red-light)">
+            <div class="dual-card-title" style="color:var(--red-dark)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--red-dark)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>Aktuell ohne System</div>
+            <ul>
+                <li style="color:var(--red-dark)"><div class="li-dot" style="background:var(--red)"></div>Keine Kontrolle ob Scanner übergeben wurde</li>
+                <li style="color:var(--red-dark)"><div class="li-dot" style="background:var(--red)"></div>Scanner verschwinden oder werden vergessen</li>
+                <li style="color:var(--red-dark)"><div class="li-dot" style="background:var(--red)"></div>Unklar wer den Scanner zuletzt benutzt hat</li>
+                <li style="color:var(--red-dark)"><div class="li-dot" style="background:var(--red)"></div>Bei Defekt: keine Zuordnung möglich</li>
+            </ul>
+        </div>
+        <div class="dual-card" style="background:var(--green-light)">
+            <div class="dual-card-title" style="color:var(--green-dark)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green-dark)" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Mit Schichtwechsel-System</div>
+            <ul>
+                <li style="color:var(--green-dark)"><div class="li-dot" style="background:var(--green)"></div>Jede Übergabe wird automatisch erfasst</li>
+                <li style="color:var(--green-dark)"><div class="li-dot" style="background:var(--green)"></div>Fehlende Übergaben werden sofort erkannt</li>
+                <li style="color:var(--green-dark)"><div class="li-dot" style="background:var(--green)"></div>Lückenlose Nachverfolgung über alle Schichten</li>
+                <li style="color:var(--green-dark)"><div class="li-dot" style="background:var(--green)"></div>Zuordnung über Gruppenzugehörigkeit – ohne Personaldaten</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-num">Konzept</div>
+    <div class="section-title">Wie funktioniert es?</div>
+    <div class="section-desc">Jeder Bereich wird in kleine Gruppen aufgeteilt. Jede Gruppe bekommt eigene Scanner, die über alle Schichten hinweg geteilt werden.</div>
+    <div class="idea">
+        <div class="idea-title">Beispiel: Zone X mit 10 Mitarbeitern</div>
+        <div class="idea-sub">Der Bereich wird in 3 Gruppen aufgeteilt – jede Gruppe teilt ihre Scanner über die Schichten</div>
+        <div class="idea-flow">
+            <div class="idea-box" style="background:var(--primary-light)"><div class="idea-box-title" style="color:var(--primary-dark)">10</div><div class="idea-box-label" style="color:var(--primary-dark)">Mitarbeiter</div></div>
+            <div class="idea-arrow">→</div>
+            <div class="idea-box" style="background:var(--purple-light)"><div class="idea-box-title" style="color:var(--purple-dark)">3</div><div class="idea-box-label" style="color:var(--purple-dark)">Gruppen</div></div>
+            <div class="idea-arrow">→</div>
+            <div class="idea-box" style="background:var(--border-light)"><div class="idea-box-title" style="color:var(--text)">3 + 3 + 4</div><div class="idea-box-label" style="color:var(--text-sec)">Mitarbeiter pro Gruppe</div></div>
+            <div class="idea-arrow">→</div>
+            <div class="idea-box" style="background:var(--amber-light)"><div class="idea-box-title" style="color:var(--amber-dark)">10</div><div class="idea-box-label" style="color:var(--amber-dark)">Scanner insgesamt</div></div>
+        </div>
+        <div class="idea-result"><div class="idea-result-text">Jeder Scanner gehört zu einer Gruppe → Bei Schichtwechsel wird nur innerhalb der Gruppe weitergegeben</div></div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-num">Ablauf</div>
+    <div class="section-title">Was passiert beim Schichtwechsel?</div>
+    <div class="section-desc">Ein Scanner wird einmal gescannt – das System erkennt automatisch ob es eine An- oder Abmeldung ist.</div>
+    <div class="flow-steps">
+        <div class="flow-step"><div class="flow-step-circle" style="background:var(--red)">1</div><div class="flow-step-title">Schicht endet</div><div class="flow-step-desc">Mitarbeiter bringt Scanner ins Büro und scannt ihn einmal</div></div>
+        <div class="flow-step"><div class="flow-step-circle" style="background:var(--amber)">2</div><div class="flow-step-title">Scanner ist frei</div><div class="flow-step-desc">Scanner liegt im Büro bereit – Status wechselt auf „Abgemeldet"</div></div>
+        <div class="flow-step"><div class="flow-step-circle" style="background:var(--green)">3</div><div class="flow-step-title">Nächste Schicht</div><div class="flow-step-desc">Neuer Mitarbeiter holt Scanner und scannt ihn einmal – Status: „Angemeldet"</div></div>
+        <div class="flow-step"><div class="flow-step-circle" style="background:var(--primary)">4</div><div class="flow-step-title">Automatische Prüfung</div><div class="flow-step-desc">System erkennt fehlende Übergaben und markiert überfällige Scanner</div></div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-num">Dashboard</div>
+    <div class="section-title">So sieht es im System aus</div>
+    <div class="section-desc">Jeder Bereich zeigt seine Gruppen und den aktuellen Status jedes Scanners.</div>
+    <div class="legend">
+        <div class="legend-item"><div class="dot dot-green"></div>Angemeldet – Scanner wird benutzt</div>
+        <div class="legend-item"><div class="dot dot-gray"></div>Abgemeldet – Scanner liegt bereit</div>
+        <div class="legend-item"><div class="dot dot-amber"></div>Nicht abgemeldet – Übergabe fehlt!</div>
+    </div>
+    <div class="area">
+        <div class="area-header">
+            <div class="area-icon" style="background:linear-gradient(135deg,#be185d,#ec4899)">ZX</div>
+            <div><div class="area-name">Zone X</div><div class="area-sub">10 Scanner in 3 Gruppen</div></div>
+            <div class="area-stats"><div class="area-mini"><div class="area-mini-val" style="color:var(--green)">7</div><div class="area-mini-label">Aktiv</div></div><div class="area-mini"><div class="area-mini-val" style="color:var(--text-muted)">2</div><div class="area-mini-label">Frei</div></div><div class="area-mini"><div class="area-mini-val" style="color:var(--amber)">1</div><div class="area-mini-label">Fehlt</div></div></div>
+        </div>
+        <div class="groups">
+            <div class="group">
+                <div class="group-head"><span class="group-name">Gruppe A</span><span class="group-badge">3 Mitarbeiter</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-X001</span><span class="shift-tag tag-frueh">Früh</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-X002</span><span class="shift-tag tag-frueh">Früh</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-X003</span><span class="shift-tag tag-frueh">Früh</span></div>
+            </div>
+            <div class="group">
+                <div class="group-head"><span class="group-name">Gruppe B</span><span class="group-badge">3 Mitarbeiter</span></div>
+                <div class="scanner idle"><div class="dot dot-gray"></div><span class="scanner-id">SC-X004</span><span class="scanner-time">Abgemeldet 14:02</span></div>
+                <div class="scanner idle"><div class="dot dot-gray"></div><span class="scanner-id">SC-X005</span><span class="scanner-time">Abgemeldet 14:01</span></div>
+                <div class="scanner warn"><div class="dot dot-amber"></div><span class="scanner-id">SC-X006</span><span class="scanner-time">Nicht abgemeldet!</span></div>
+            </div>
+            <div class="group">
+                <div class="group-head"><span class="group-name">Gruppe C</span><span class="group-badge">4 Mitarbeiter</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-X007</span><span class="shift-tag tag-spaet">Spät</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-X008</span><span class="shift-tag tag-spaet">Spät</span></div>
+                <div class="scanner idle"><div class="dot dot-gray"></div><span class="scanner-id">SC-X009</span><span class="scanner-time">Abgemeldet 14:05</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-X010</span><span class="shift-tag tag-spaet">Spät</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Zone D/W -->
+    <div class="area">
+        <div class="area-header">
+            <div class="area-icon" style="background:linear-gradient(135deg,#b45309,#d97706)">DW</div>
+            <div><div class="area-name">Zone D/W</div><div class="area-sub">10 Scanner in 3 Gruppen</div></div>
+            <div class="area-stats"><div class="area-mini"><div class="area-mini-val" style="color:var(--green)">10</div><div class="area-mini-label">Aktiv</div></div><div class="area-mini"><div class="area-mini-val" style="color:var(--text-muted)">0</div><div class="area-mini-label">Frei</div></div><div class="area-mini"><div class="area-mini-val" style="color:var(--amber)">0</div><div class="area-mini-label">Fehlt</div></div></div>
+        </div>
+        <div class="groups">
+            <div class="group">
+                <div class="group-head"><span class="group-name">Gruppe A</span><span class="group-badge">3 Mitarbeiter</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-D001</span><span class="shift-tag tag-spaet">Spät</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-D002</span><span class="shift-tag tag-spaet">Spät</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-D003</span><span class="shift-tag tag-spaet">Spät</span></div>
+            </div>
+            <div class="group">
+                <div class="group-head"><span class="group-name">Gruppe B</span><span class="group-badge">3 Mitarbeiter</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-D004</span><span class="shift-tag tag-spaet">Spät</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-D005</span><span class="shift-tag tag-spaet">Spät</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-D006</span><span class="shift-tag tag-spaet">Spät</span></div>
+            </div>
+            <div class="group">
+                <div class="group-head"><span class="group-name">Gruppe C</span><span class="group-badge">4 Mitarbeiter</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-D007</span><span class="shift-tag tag-spaet">Spät</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-D008</span><span class="shift-tag tag-spaet">Spät</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-D009</span><span class="shift-tag tag-spaet">Spät</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-D010</span><span class="shift-tag tag-spaet">Spät</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Zone M/P -->
+    <div class="area">
+        <div class="area-header">
+            <div class="area-icon" style="background:linear-gradient(135deg,#4338ca,#6366f1)">MP</div>
+            <div><div class="area-name">Zone M/P</div><div class="area-sub">10 Scanner in 3 Gruppen</div></div>
+            <div class="area-stats"><div class="area-mini"><div class="area-mini-val" style="color:var(--green)">6</div><div class="area-mini-label">Aktiv</div></div><div class="area-mini"><div class="area-mini-val" style="color:var(--text-muted)">4</div><div class="area-mini-label">Frei</div></div><div class="area-mini"><div class="area-mini-val" style="color:var(--amber)">0</div><div class="area-mini-label">Fehlt</div></div></div>
+        </div>
+        <div class="groups">
+            <div class="group">
+                <div class="group-head"><span class="group-name">Gruppe A</span><span class="group-badge">3 Mitarbeiter</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-M001</span><span class="shift-tag tag-nacht">Nacht</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-M002</span><span class="shift-tag tag-nacht">Nacht</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-M003</span><span class="shift-tag tag-nacht">Nacht</span></div>
+            </div>
+            <div class="group">
+                <div class="group-head"><span class="group-name">Gruppe B</span><span class="group-badge">3 Mitarbeiter</span></div>
+                <div class="scanner idle"><div class="dot dot-gray"></div><span class="scanner-id">SC-M004</span><span class="scanner-time">Abgemeldet 22:01</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-M005</span><span class="shift-tag tag-nacht">Nacht</span></div>
+                <div class="scanner idle"><div class="dot dot-gray"></div><span class="scanner-id">SC-M006</span><span class="scanner-time">Abgemeldet 22:03</span></div>
+            </div>
+            <div class="group">
+                <div class="group-head"><span class="group-name">Gruppe C</span><span class="group-badge">4 Mitarbeiter</span></div>
+                <div class="scanner idle"><div class="dot dot-gray"></div><span class="scanner-id">SC-M007</span><span class="scanner-time">Abgemeldet 22:00</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-M008</span><span class="shift-tag tag-nacht">Nacht</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-M009</span><span class="shift-tag tag-nacht">Nacht</span></div>
+                <div class="scanner idle"><div class="dot dot-gray"></div><span class="scanner-id">SC-M010</span><span class="scanner-time">Abgemeldet 22:02</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Versand -->
+    <div class="area">
+        <div class="area-header">
+            <div class="area-icon" style="background:linear-gradient(135deg,#047857,#059669)">VS</div>
+            <div><div class="area-name">Versand</div><div class="area-sub">10 Scanner in 3 Gruppen</div></div>
+            <div class="area-stats"><div class="area-mini"><div class="area-mini-val" style="color:var(--green)">9</div><div class="area-mini-label">Aktiv</div></div><div class="area-mini"><div class="area-mini-val" style="color:var(--text-muted)">0</div><div class="area-mini-label">Frei</div></div><div class="area-mini"><div class="area-mini-val" style="color:var(--amber)">1</div><div class="area-mini-label">Fehlt</div></div></div>
+        </div>
+        <div class="groups">
+            <div class="group">
+                <div class="group-head"><span class="group-name">Gruppe A</span><span class="group-badge">3 Mitarbeiter</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-V001</span><span class="shift-tag tag-frueh">Früh</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-V002</span><span class="shift-tag tag-frueh">Früh</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-V003</span><span class="shift-tag tag-frueh">Früh</span></div>
+            </div>
+            <div class="group">
+                <div class="group-head"><span class="group-name">Gruppe B</span><span class="group-badge">3 Mitarbeiter</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-V004</span><span class="shift-tag tag-frueh">Früh</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-V005</span><span class="shift-tag tag-frueh">Früh</span></div>
+                <div class="scanner warn"><div class="dot dot-amber"></div><span class="scanner-id">SC-V006</span><span class="scanner-time">Nicht abgemeldet!</span></div>
+            </div>
+            <div class="group">
+                <div class="group-head"><span class="group-name">Gruppe C</span><span class="group-badge">4 Mitarbeiter</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-V007</span><span class="shift-tag tag-frueh">Früh</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-V008</span><span class="shift-tag tag-frueh">Früh</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-V009</span><span class="shift-tag tag-frueh">Früh</span></div>
+                <div class="scanner active"><div class="dot dot-green"></div><span class="scanner-id">SC-V010</span><span class="shift-tag tag-frueh">Früh</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-num">Beispiel</div>
+    <div class="section-title">Tagesverlauf eines Scanners</div>
+    <div class="section-desc">So wandert ein einzelner Scanner über alle drei Schichten. Jede An- und Abmeldung wird automatisch mit Uhrzeit gespeichert.</div>
+    <div class="timeline">
+        <div class="timeline-title">Scanner SC-X003 – Gruppe A, Zone X</div>
+        <div class="timeline-sub">Vollständiger Tagesverlauf über 3 Schichten</div>
+        <div class="timeline-divider">Frühschicht (06:00 – 14:00)</div>
+        <div class="timeline-row"><span class="timeline-time">05:58</span><div class="timeline-dot dot-green"></div><span class="timeline-text"><strong>SC-X003</strong> angemeldet – Frühschicht beginnt</span><span class="timeline-badge tag-frueh">Früh</span></div>
+        <div class="timeline-row"><span class="timeline-time">13:55</span><div class="timeline-dot dot-gray"></div><span class="timeline-text"><strong>SC-X003</strong> abgemeldet – Scanner liegt im Büro</span><span class="timeline-badge" style="background:rgba(255,255,255,.08);color:rgba(255,255,255,.4)">Ende</span></div>
+        <div class="timeline-divider">Spätschicht (14:00 – 22:00)</div>
+        <div class="timeline-row"><span class="timeline-time">14:03</span><div class="timeline-dot dot-green"></div><span class="timeline-text"><strong>SC-X003</strong> angemeldet – Spätschicht beginnt</span><span class="timeline-badge tag-spaet">Spät</span></div>
+        <div class="timeline-row"><span class="timeline-time">21:58</span><div class="timeline-dot dot-gray"></div><span class="timeline-text"><strong>SC-X003</strong> abgemeldet – Scanner liegt im Büro</span><span class="timeline-badge" style="background:rgba(255,255,255,.08);color:rgba(255,255,255,.4)">Ende</span></div>
+        <div class="timeline-divider">Nachtschicht (22:00 – 06:00)</div>
+        <div class="timeline-row"><span class="timeline-time">22:05</span><div class="timeline-dot dot-green"></div><span class="timeline-text"><strong>SC-X003</strong> angemeldet – Nachtschicht beginnt</span><span class="timeline-badge tag-nacht">Nacht</span></div>
+        <div class="timeline-row"><span class="timeline-time">05:50</span><div class="timeline-dot dot-gray"></div><span class="timeline-text"><strong>SC-X003</strong> abgemeldet – Scanner liegt im Büro</span><span class="timeline-badge" style="background:rgba(255,255,255,.08);color:rgba(255,255,255,.4)">Ende</span></div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-num">Zusammenfassung</div>
+    <div class="section-title">Vorteile auf einen Blick</div>
+    <div class="benefits">
+        <div class="benefit">
+            <div class="benefit-icon" style="background:var(--green-light)"><svg viewBox="0 0 24 24" stroke="var(--green)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div class="benefit-title">Keine Personaldaten</div>
+            <div class="benefit-desc">Es werden keine Namen oder persönliche Daten gespeichert. Durch die kleine Gruppengröße (3–4 Mitarbeiter) ist die Zuordnung automatisch eingegrenzt.</div>
+        </div>
+        <div class="benefit">
+            <div class="benefit-icon" style="background:var(--primary-light)"><svg viewBox="0 0 24 24" stroke="var(--primary)"><path d="M13 3L17 7L13 11M7 17L3 13L7 9"/><path d="M17 7H8M3 13H12"/></svg></div>
+            <div class="benefit-title">Einfache Bedienung</div>
+            <div class="benefit-desc">Scanner einmal scannen zum Anmelden, einmal scannen zum Abmelden. Kein Passwort, kein Login, kein Aufwand.</div>
+        </div>
+        <div class="benefit">
+            <div class="benefit-icon" style="background:var(--purple-light)"><svg viewBox="0 0 24 24" stroke="var(--purple)"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            <div class="benefit-title">Automatische Erkennung</div>
+            <div class="benefit-desc">Das System erkennt automatisch wenn ein Scanner nach Schichtende nicht abgemeldet wurde und markiert ihn als überfällig.</div>
+        </div>
+        <div class="benefit">
+            <div class="benefit-icon" style="background:var(--amber-light)"><svg viewBox="0 0 24 24" stroke="var(--amber)"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg></div>
+            <div class="benefit-title">Lückenlose Dokumentation</div>
+            <div class="benefit-desc">Jede An- und Abmeldung wird mit Uhrzeit gespeichert. Der komplette Tagesverlauf jedes Scanners ist jederzeit nachvollziehbar.</div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
